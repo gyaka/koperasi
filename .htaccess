@@ -1,0 +1,19 @@
+RewriteEngine On
+
+# Enable error reporting (remove after debugging)
+php_flag display_errors on
+php_value error_reporting 32767
+
+# Protect config files
+<FilesMatch "^(database\.php|\.env)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Set default character set
+AddDefaultCharset UTF-8
+
+# Redirect to index.php if not a file or directory
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [L]
